@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Prajkta Resin World — hand-poured resin keepsakes and Resin Art Masterclasses, online and at our studio in Pirangut, Pune." />
+    <meta name="theme-color" content="#FFE3F1" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css?v=20261027d" />
+    <link rel="stylesheet" href="css/courses.css?v=20261027d" />
+    <title>Resin Art Masterclass — Prajkta Resin World</title>
+  </head>
+  <body data-page="courses">
+    <div class="page" style="background: #FFFFFF">
+      <div data-header data-bg="#FFFFFF"></div>
+
+      <section id="top" style="background: #FFFFFF; color: #17123A">
+        <div class="wrap" style="padding-top: 20px; padding-bottom: 110px">
+          <p class="eyebrow">// TWO WAYS TO LEARN</p>
+          <h1 class="h-section" style="margin-bottom: 40px">Pick your masterclass.</h1>
+          <div id="courses" class="course-grid"></div>
+        </div>
+      </section>
+
+      <section style="background: #FFE3F1; color: #17123A">
+        <div data-drip="courses:1" data-color="#FFFFFF"></div>
+        <div class="wrap" style="padding-top: 40px; padding-bottom: 110px">
+          <p class="eyebrow">// WHAT YOU’LL GET</p>
+          <h2 class="h-section" style="margin-bottom: 36px">Everything you need to start.</h2>
+          <div class="compare" role="table" aria-label="Offline and online masterclass comparison" id="compare">
+            <div class="compare__row compare__head" role="row">
+              <span role="columnheader"><span class="sr">Feature</span></span>
+              <span role="columnheader">OFFLINE</span>
+              <span role="columnheader">ONLINE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background: #DCD3FF; color: #17123A">
+        <div data-drip="courses:2" data-color="#FFE3F1"></div>
+        <div class="wrap" style="padding-top: 40px; padding-bottom: 110px">
+          <p class="eyebrow">// MASTERCLASS SYLLABUS · SAME FOR BOTH</p>
+          <h2 class="h-section" style="margin-bottom: 36px">18 modules, basic to advanced.</h2>
+          <div class="syllabus" id="syllabus"></div>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; color: #17123A">
+        <div data-drip="courses:3" data-color="#DCD3FF"></div>
+        <div class="wrap" style="padding-top: 30px; padding-bottom: 90px">
+          <p class="eyebrow">// PERFECT FOR</p>
+          <div class="audience" id="audience"></div>
+        </div>
+      </section>
+
+      <section id="enquiry" class="enquiry-section">
+        <div data-drip="courses:4" data-color="#FFFFFF"></div>
+        <div class="wrap enquiry" style="padding-top: 30px; padding-bottom: 120px">
+          <div class="enquiry__intro">
+            <p class="eyebrow" style="color: #A996FF">// LET’S TALK</p>
+            <h2 class="display enquiry__title">Talk to us<br />about your masterclass.</h2>
+          </div>
+
+          <form class="enquiry-card" id="enquiry-form" novalidate autocomplete="off">
+            <label class="field" data-field="name">
+              <span>Name</span>
+              <input name="name" autocomplete="off" placeholder="Your full name" />
+            </label>
+            <label class="field" data-field="course">
+              <span>Masterclass</span>
+              <select name="course" autocomplete="off">
+                <option value="offline">Offline Resin Art Masterclass</option>
+                <option value="online">Online Resin Art Masterclass</option>
+              </select>
+            </label>
+            <label class="field" data-field="country">
+              <span>Country</span>
+              <select name="country" autocomplete="off"></select>
+            </label>
+            <!-- State and district: dropdowns for India, text fields elsewhere (js/courses.js) -->
+            <div class="enquiry-card__region" id="region-fields"></div>
+            <label class="field" data-field="phone">
+              <span>Phone number</span>
+              <input name="phone" type="tel" autocomplete="off" inputmode="tel" placeholder="+91" />
+            </label>
+            <label class="field" data-field="email">
+              <span>Email</span>
+              <input name="email" type="email" autocomplete="off" inputmode="email" placeholder="you@example.com" />
+            </label>
+            <label class="field" data-field="notes">
+              <span>Notes (optional)</span>
+              <textarea name="notes" rows="3" autocomplete="off" placeholder="Preferred dates, kit or no kit, questions…"></textarea>
+            </label>
+            <!-- Spam trap: hidden from people; bots fill it in and the app ignores those -->
+            <input name="botcheck" class="enquiry-card__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn btn-dark enquiry-card__send">Send →</button>
+            <p class="enquiry-card__note" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- No drip: the dark enquiry section runs straight into the footer -->
+      <div data-footer></div>
+    </div>
+
+    <script src="js/data.js?v=20261027d"></script>
+    <script src="js/locations.js?v=20261027d"></script>
+    <script src="js/components.js?v=20261027d"></script>
+    <script src="js/courses.js?v=20261027d"></script>
+  </body>
+</html>

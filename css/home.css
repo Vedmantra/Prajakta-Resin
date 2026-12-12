@@ -1,0 +1,86 @@
+/* ---------- hero: the name in the middle, batch photos either side ---------- */
+.home-hero {
+  --center: min(30vw, 440px); position: relative; min-height: 80vh; min-height: 80svh; background: #FFE3F1;
+  display: grid; place-items: center; padding: 16px 24px 32px; overflow: hidden;
+}
+.home-hero__center { position: relative; z-index: 2; width: var(--center); text-align: center; }
+.home-hero__title { margin: 0; font-size: clamp(50px, 4.9vw, 92px); line-height: 0.92; }
+.home-hero__lede { margin: 22px auto 30px; font-size: 19px; color: #4A4570; max-width: 440px; }
+.home-hero__actions { justify-content: center; }
+
+/*
+ * The photos fill the hero (same padding) as a size container. --side is the free width either side of the
+ * name; each side holds a tall photo and a wide one, as big as fits, the wide one overlapping a corner of the tall one.
+ */
+.home-hero__photos {
+  position: absolute; inset: 16px 24px 32px; container-type: size;
+  --side: calc((100cqw - var(--center)) / 2 - 24px);
+}
+.home-hero__photo {
+  position: absolute; margin: 0; border: 6px solid #17123A; border-radius: 28px; overflow: hidden; background: #FFFFFF;
+  box-shadow: 0 20px 44px rgba(23, 18, 58, 0.16);
+}
+.home-hero__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-hero__photo--a, .home-hero__photo--d { --w: min(calc(var(--side) * 0.74), 52cqh); aspect-ratio: 3 / 4; width: var(--w); }
+.home-hero__photo--b, .home-hero__photo--c { --w: min(calc(var(--side) * 0.96), 70cqh); aspect-ratio: 4 / 3; width: var(--w); z-index: 1; }
+.home-hero__photo--a { top: 0; left: 0; transform: rotate(-3deg); }
+.home-hero__photo--b { bottom: 0; left: calc(var(--side) - var(--w)); transform: rotate(2deg); }
+.home-hero__photo--c { top: 0; right: calc(var(--side) - var(--w)); transform: rotate(-2deg); }
+.home-hero__photo--d { bottom: 0; right: 0; transform: rotate(3deg); }
+
+/* ---------- courses teaser ---------- */
+.home-courses { background: #FFFFFF; color: #17123A; }
+/* ---------- shop teaser ---------- */
+.home-shop { background: #F4F1FF; color: #17123A; }
+
+/*
+ * ---------- phones & tablets: the name in the middle, photos scattered above and below ----------
+ * A 12-column grid; the photos overlap their neighbour by a column and tilt like prints dropped on a table.
+ *   [ a tall  ][ c wide ]      (c sits low, a sits high)
+ *   [      the name     ]
+ *   [ b wide ][ d tall  ]      (b sits high, d sits low)
+ */
+@media (max-width: 899px) {
+  .home-hero {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; place-items: normal;
+    width: 100%; padding: 18px max(16px, calc((100% - 560px) / 2)) 44px; row-gap: 6px;
+  }
+  .home-hero__photos { display: contents; }
+  .home-hero__center { grid-row: 2; grid-column: 1 / -1; width: auto; padding: 18px 0 22px; }
+  .home-hero__title { font-size: clamp(44px, 12.5vw, 80px); }
+  .home-hero__lede { font-size: 16px; margin: 14px auto 20px; max-width: 340px; }
+  .home-hero__actions { flex-wrap: nowrap; gap: 8px; }
+  .home-hero__actions .btn { flex: 0 1 auto; padding: 11px 18px; font-size: 15px; white-space: nowrap; }
+
+  .home-hero__photo {
+    position: relative; inset: auto !important; width: auto !important; transform: none; border-width: 4px;
+    border-radius: 22px; box-shadow: 0 12px 28px rgba(23, 18, 58, 0.16); animation: heroFloat 6s ease-in-out infinite;
+  }
+  .home-hero__photo--a { grid-row: 1; grid-column: 1 / 7; align-self: start; rotate: -5deg; }
+  .home-hero__photo--c { grid-row: 1; grid-column: 6 / 13; align-self: end; rotate: 4deg; animation-delay: -1.5s; }
+  .home-hero__photo--b { grid-row: 3; grid-column: 1 / 8; align-self: start; rotate: -3deg; z-index: 1; animation-delay: -3s; }
+  .home-hero__photo--d { grid-row: 3; grid-column: 7 / 13; align-self: end; rotate: 5deg; animation-delay: -4.5s; }
+  .home-hero__photo--a { margin-top: 4px; }
+  .home-hero__photo--d { margin-top: 36px; }
+}
+@keyframes heroFloat { 50% { translate: 0 -6px; } }
+@media (prefers-reduced-motion: reduce) { .home-hero__photo { animation: none !important; } }
+
+/*
+ * Backup: add class="home-hero home-hero--carousel" to the hero for the earlier phone layout,
+ * the name first and the photos as a swipeable row.
+ */
+@media (max-width: 899px) {
+  .home-hero--carousel { display: block; padding: 32px 0 56px; }
+  .home-hero--carousel .home-hero__center { padding: 0 16px; }
+  .home-hero--carousel .home-hero__photos {
+    position: static; container-type: normal; margin-top: 32px; display: flex; align-items: center; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; padding: 10px 16px 14px; scrollbar-width: none;
+  }
+  .home-hero--carousel .home-hero__photos::-webkit-scrollbar { display: none; }
+  .home-hero--carousel .home-hero__photo {
+    position: static; flex: none; height: min(52vh, 420px); height: min(52svh, 420px); rotate: none; margin: 0;
+    animation: none; scroll-snap-align: start;
+  }
+  .home-hero--carousel .home-hero__photo--a, .home-hero--carousel .home-hero__photo--d { aspect-ratio: 4 / 5; }
+}

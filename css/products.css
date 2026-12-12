@@ -1,0 +1,38 @@
+.filter-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 28px;
+}
+.filter-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 17px; line-height: 1.6;
+  background: #FFFFFF; border: 2px solid #17123A; color: #17123A; cursor: pointer; font-family: var(--body);
+}
+.chip.is-on { background: #17123A; color: #FFFFFF; padding: 12px 20px; border: 0; }
+
+/* auto-fill keeps the column width even when a filter leaves a single piece */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 28px; }
+.product-card {
+  min-width: 0; background: #FFFFFF; border: 3px solid #E4DEFF; border-radius: 34px;
+  padding: 14px 14px 24px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 20px 44px rgba(23, 18, 58, 0.08);
+  animation: cardIn 0.4s ease both;
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.product-card__photo { position: relative; display: block; aspect-ratio: 5 / 4; border-radius: 24px; overflow: hidden; }
+.product-card__photo img { transition: transform 0.4s ease; }
+.product-card__photo:hover img { transform: scale(1.04); }
+.product-card__tag {
+  position: absolute; top: 16px; left: 16px; background: #FFFFFF; color: #17123A; font-size: 12px;
+  padding: 6px 12px; border-radius: 999px;
+}
+.product-card__body { padding: 14px 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.product-card__foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .product-card { padding: 10px 10px 20px; border-radius: 28px; }
+  .product-card__body h3 { font-size: 30px !important; }
+  .product-card__foot .btn { padding: 13px 20px; }
+  .chip { padding: 8px 14px; font-size: 15px; }
+  .chip.is-on { padding: 10px 16px; }
+  .cta-art { display: none !important; }
+}

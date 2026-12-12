@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Prajkta Resin World — hand-poured resin keepsakes and Resin Art Masterclasses, online and at our studio in Pirangut, Pune." />
+    <meta name="theme-color" content="#FFE3F1" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css?v=20261027d" />
+    <link rel="stylesheet" href="css/product.css?v=20261027d" />
+    <title>Prajkta Resin World</title>
+  </head>
+  <body data-page="products">
+    <div class="page" style="background: #FFFFFF">
+      <div data-header data-bg="#E6F6FF"></div>
+
+      <section id="product" style="position: relative; background: #E6F6FF">
+        <div class="wrap" style="position: relative; z-index: 2; padding-top: 20px; padding-bottom: 80px">
+          <nav aria-label="Breadcrumb" style="margin: 0 0 26px; font-size: 15px; color: #4A4570">
+            <a href="index.html" style="color: #4A4570">Home</a> /
+            <a href="products.html" style="color: #4A4570">Products</a> /
+            <strong style="color: #17123A" id="crumb-name"></strong>
+          </nav>
+          <!-- Gallery and options are rendered by js/product.js -->
+          <div class="pdp" id="configurator"></div>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; color: #17123A">
+        <div data-drip="product:0" data-color="#E6F6FF"></div>
+        <div class="wrap" style="padding-top: 30px; padding-bottom: 100px">
+          <div style="display: flex; flex-wrap: wrap; gap: 40px">
+            <div style="flex: 1 1 520px; min-width: 0">
+              <h2 class="h-section" style="margin-bottom: 22px">Product details</h2>
+              <dl class="specs">
+                <div class="specs__row"><dt>Made by</dt><dd>Prajkta Resin World, Pirangut, Pune</dd></div>
+                <div class="specs__row"><dt>Material</dt><dd>Art resin with pigments</dd></div>
+                <div class="specs__row"><dt>Finish</dt><dd>High-gloss, smooth edges</dd></div>
+                <div class="specs__row"><dt>Made to order</dt><dd>Each piece is hand-poured, so small variations make it one of a kind</dd></div>
+                <div class="specs__row"><dt>Care</dt><dd>Wipe with a soft cloth; keep away from heat and direct sunlight</dd></div>
+              </dl>
+            </div>
+            <div style="flex: 1 1 400px; min-width: 0">
+              <h2 class="h-section" style="margin-bottom: 22px">Questions</h2>
+              <div style="display: flex; flex-direction: column; gap: 12px" id="faqs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background: #F4F1FF; color: #17123A">
+        <div data-drip="product:1" data-color="#FFFFFF"></div>
+        <div class="wrap" style="padding-top: 30px; padding-bottom: 110px">
+          <p class="eyebrow">// FROM THE SAME POUR</p>
+          <h2 class="h-section" style="margin-bottom: 36px">You may also like</h2>
+          <div class="related" id="related"></div>
+          <div style="margin-top: 44px; text-align: center">
+            <a href="products.html" class="btn btn-dark">See all products →</a>
+          </div>
+        </div>
+      </section>
+
+      <div data-footer data-footer-drip="product:2" data-edge="#F4F1FF"></div>
+    </div>
+
+    <script src="js/data.js?v=20261027d"></script>
+    <script src="js/components.js?v=20261027d"></script>
+    <script src="js/product.js?v=20261027d"></script>
+  </body>
+</html>
